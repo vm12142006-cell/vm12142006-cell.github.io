@@ -1,0 +1,213 @@
+/* ESTILOS ORIGINALES + ANIMACIONES 3D */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(-45deg, #fff9c4, #e1f5fe, #c8e6c9, #fff3e0);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    color: #444;
+    font-family: 'Fredoka One', cursive, 'Open Sans', sans-serif;
+    line-height: 1.6;
+    perspective: 1000px;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* HEADER 3D */
+header {
+    background-color: #03a9f4;
+    border-bottom: 8px solid #ffeb3b;
+    padding: 20px 5%;
+    border-radius: 0 0 30px 30px;
+    transform-style: preserve-3d;
+    animation: headerFloat 6s ease-in-out infinite;
+}
+
+@keyframes headerFloat {
+    0%, 100% { transform: translateY(0) rotateX(0deg); }
+    50% { transform: translateY(-8px) rotateX(2deg); }
+}
+
+.logo-section img {
+    transition: all 0.4s ease;
+    transform-style: preserve-3d;
+}
+
+.logo-section img:hover {
+    transform: rotateY(360deg) scale(1.1);
+}
+
+/* ANIMACIONES DE ENTRADA PARA TÍTULOS */
+h1, h2, h3 {
+    color: #ff5722;
+    animation: titleBounce 1.5s ease-out;
+}
+
+@keyframes titleBounce {
+    0% { transform: scale(0.8) translateY(20px) rotateX(-10deg); opacity: 0; }
+    60% { transform: scale(1.05); }
+    100% { transform: scale(1) translateY(0) rotateX(0); opacity: 1; }
+}
+
+/* SECCIONES CON ANIMACIÓN SUAVE */
+.welcome-section, .tech-section, .sports-section {
+    padding: 40px 5%;
+    text-align: center;
+    animation: fadeSlideUp 1s ease-out;
+}
+
+@keyframes fadeSlideUp {
+    from { transform: translateY(40px) rotateX(-5deg); opacity: 0; }
+    to { transform: translateY(0) rotateX(0); opacity: 1; }
+}
+
+.tech-section {
+    background-color: #e1f5fe;
+    border-radius: 50px;
+    margin: 20px;
+    transform-style: preserve-3d;
+    transition: all 0.5s ease;
+}
+
+.tech-section:hover {
+    transform: translateZ(10px) rotateX(2deg);
+}
+
+.sports-section {
+    background-color: #c8e6c9;
+    border-radius: 50px;
+    margin: 20px;
+}
+
+/* IMÁGENES 3D */
+.main-img, .side-img, .sport-img {
+    border: 8px solid white;
+    border-radius: 25px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-style: preserve-3d;
+}
+
+.main-img:hover, .side-img:hover, .sport-img:hover {
+    transform: rotateY(10deg) rotateX(8deg) translateZ(30px) scale(1.02);
+    box-shadow: 15px 15px 40px rgba(0,0,0,0.25);
+}
+
+/* INSIGNIAS 3D DEL EQUIPO */
+.badge-3d {
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
+    transform-style: preserve-3d !important;
+    cursor: pointer !important;
+    position: relative;
+}
+
+.badge-3d:hover {
+    transform: translateZ(25px) rotateX(12deg) scale(1.08) !important;
+    box-shadow: 8px 8px 25px rgba(3, 169, 244, 0.4) !important;
+    z-index: 10;
+}
+
+/* CARDS MISIÓN Y VISIÓN 3D */
+div[style*="flex: 1; min-width: 300px"] {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+    transform-style: preserve-3d;
+}
+
+div[style*="flex: 1; min-width: 300px"]:hover {
+    transform: translateZ(20px) rotateX(5deg) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* ENLACE YOUTUBE GLOW */
+a[href*="youtube"] {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+a[href*="youtube"]:hover {
+    text-shadow: 0 0 12px #ff5722;
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* FOOTER 3D */
+footer {
+    background: #ff5722;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+    transform-style: preserve-3d;
+    animation: footerWave 5s ease-in-out infinite;
+}
+
+@keyframes footerWave {
+    0%, 100% { transform: rotateX(0deg) translateY(0); }
+    50% { transform: rotateX(3deg) translateY(-3px); }
+}
+
+/* PARTÍCULAS FLOTANTES */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #ffeb3b, transparent),
+        radial-gradient(2px 2px at 40px 70px, #ffeb3b, transparent),
+        radial-gradient(1px 1px at 90px 40px, #ffeb3b, transparent),
+        radial-gradient(1px 1px at 130px 80px, #ffeb3b, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: particlesFloat 20s linear infinite;
+}
+
+@keyframes particlesFloat {
+    from { 
+        transform: translateY(0px) rotateY(0deg);
+        opacity: 0.6;
+    }
+    to { 
+        transform: translateY(-100px) rotateY(360deg);
+        opacity: 0.8;
+    }
+}
+
+/* EFECTO DE OLA EN PÁRRAFOS */
+p {
+    animation: textWave 3s ease-in-out infinite;
+}
+
+@keyframes textWave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .main-img, .side-img, .sport-img {
+        max-width: 100% !important;
+    }
+    
+    div[style*="flex: 1; min-width: 300px"] {
+        min-width: 100%;
+        margin: 5px 0;
+    }
+}
